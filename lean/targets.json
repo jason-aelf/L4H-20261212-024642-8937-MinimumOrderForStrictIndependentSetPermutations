@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024642-8937-MinimumOrderForStrictIndependentSetPermutations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $m$, determine the smallest integer $M(m)$ such that for every permutation $\\pi$ of $[m]$ there is a finite simple graph $G$ on at most $M(m)$ vertices with $\\alpha(G)=m$ and\n$$\ni_{\\pi(1)}(G)<i_{\\pi(2)}(G)<\\cdots<i_{\\pi(m)}(G).\n$$\n\nGive the exact value of $M(m)$ as a function of $m$. Prove that the bound works for every permutation and that a permutation of $[m]$ requires at least $M(m)$ vertices.",
+          "title": "Minimum vertex count for strict realization of all independent set permutations",
+          "value": "The exact bound would quantify the vertex cost of imposing a strict order on all the positive-size independent set counts."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，求最小的整数 $M(m)$，使得对 $[m]$ 的每个排列 $\\pi$，都存在一个至多有 $M(m)$ 个顶点的有限简单图 $G$，满足 $\\alpha(G)=m$，且\n$$\ni_{\\pi(1)}(G)<i_{\\pi(2)}(G)<\\cdots<i_{\\pi(m)}(G).\n$$\n\n用 $m$ 表示 $M(m)$ 的精确值。证明该上界适用于每个排列，并证明 $[m]$ 存在一个排列，其任何实现都至少需要 $M(m)$ 个顶点。",
+          "title": "严格实现所有独立集排列的最小顶点数",
+          "value": "精确的顶点上界将量化对不同大小的非空独立集计数实现任意严格排序所需的顶点数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Taylor Ball",
+          "David Galvin",
+          "Catherine Hyry",
+          "Kyle Weingartner"
+        ],
+        "locator": "Problem One dot Four on page three and its equivalent restatement in Problem Four dot Three on page sixteen of the second arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Alavi, Malde, Schwenk and Erdős proved strict realizability of every permutation. Ball, Galvin, Hyry and Weingartner asked for the exact uniform vertex bound and gave upper and lower bounds.",
+        "revision": "b65b75a68ea0de284bfce0b09fffa4a79deb6543",
+        "sha256": "f79c306ac196ad52935192fdd1a20108f40dfdb49d914c1ec303e40914b96bd0"
+      },
+      "state": "preparing",
+      "target_digest": "72243528c138184fda2759755a743fde57b53bfbc99dda5b724c072fe4afd553"
+    }
+  }
 }
