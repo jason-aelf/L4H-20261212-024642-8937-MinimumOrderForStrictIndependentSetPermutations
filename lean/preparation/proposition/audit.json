@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size zero is outside the question. Size one is included and has the unique permutation of a singleton.",
+      "clause": "positive-sizes-and-permutations",
+      "conclusion": "The uniform vertex bound must cover every permutation for each positive size.",
+      "definitions": "Adding one to each zero based index identifies the finite type with the paper’s indices from one through the independence number.",
+      "dependencies": "The index set and permutation convention are introduced on page two and used in Problem One dot Four on page three.",
+      "hypotheses": "The sole restriction on the size parameter is positivity. The permutation type imposes bijectivity on that size’s index set.",
+      "nonvacuity": "Each indexed domain contains its identity permutation, and the original strict realizability theorem gives a graph for each permutation.",
+      "quantifiers": "Every positive natural number is considered, and every permutation of that size is quantified within its own size.",
+      "scope_and_credit": "Ball, Galvin, Hyry and Weingartner ask for the uniform optimum for the strict problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set and singleton subsets satisfy the pair condition by the absence of distinct pairs.",
+      "clause": "independent-set",
+      "conclusion": "The condition selects exactly the mutually nonadjacent vertex sets used in the paper.",
+      "definitions": "A finite subset is independent precisely when no edge of the simple graph joins two of its members.",
+      "dependencies": "The predicate uses only finite subsets and the adjacency relation. The graph convention is stated on page two.",
+      "hypotheses": "Both vertices must belong to the subset. The distinctness premise expresses the pair condition for a loopless simple graph.",
+      "nonvacuity": "A graph with at least one vertex has a singleton independent set, which also contributes to its first count.",
+      "quantifiers": "For each subset of the vertex set, the condition tests every pair of distinct vertices in that subset.",
+      "scope_and_credit": "This is the independent set definition of the source, shared with its other independent set questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive size excludes an empty graph. At size one a singleton graph supplies an attaining independent set.",
+      "clause": "independence-number",
+      "conclusion": "The pair of conditions sets the independence number equal to the prescribed size.",
+      "definitions": "An attained upper bound on independent subset cardinalities is exactly the independence number of the finite graph.",
+      "dependencies": "This clause uses the preceding independence predicate and finite set cardinality, matching the definition on page two.",
+      "hypotheses": "The witnesses and all tested subsets are taken in the fixed graph on the chosen number of vertices.",
+      "nonvacuity": "The attaining subset forces the graph order to be at least the prescribed size, while the cap excludes any larger independent subset.",
+      "quantifiers": "A size attaining witness and a universal cap on independent subsets are required for the same graph.",
+      "scope_and_credit": "The equality is part of Ball, Galvin, Hyry and Weingartner’s question and of the strict realizability theorem they cite.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero size count is excluded from the comparisons. The last count is positive because a maximum independent set is required.",
+      "clause": "independent-set-counts",
+      "conclusion": "The resulting values are the positive size independent set counts in the paper’s sequence.",
+      "definitions": "The natural cardinality of the subtype counts each vertex subset once when its cardinality is the index and it is independent.",
+      "dependencies": "This clause uses the preceding independence predicate and finite cardinality, with the indexing convention of page two.",
+      "hypotheses": "The subtype is finite because the vertex type is finite. In the strict comparison the index ranges from one through the independence number.",
+      "nonvacuity": "The first count equals the number of vertices since each singleton is independent in a simple graph.",
+      "quantifiers": "For each index, the count runs over exactly the independent subsets having that prescribed cardinality.",
+      "scope_and_credit": "The choice to omit the zero size count is explicit in the authors’ introductory definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the chain has a single count and poses no comparison. At larger sizes the strict comparisons separate every pair of counts.",
+      "clause": "strict-order",
+      "conclusion": "Counts increase strictly in the forward order of the permutation, which also makes the sorting permutation unique.",
+      "definitions": "Strict monotonicity in position gives the displayed chain and follows from that chain by transitivity.",
+      "dependencies": "The chain follows Equation Two on page two and the statement of Problem One dot Four on page three.",
+      "hypotheses": "The same graph is used for all entries. Adding one to the permuted index selects the count of the corresponding positive size.",
+      "nonvacuity": "The theorem cited on page two gives actual realizations of these strict orders for every positive size.",
+      "quantifiers": "Every pair of increasing positions in the permutation gives a strict comparison of the corresponding counts.",
+      "scope_and_credit": "Strict realizability is credited to Alavi, Malde, Schwenk and Erdős. The optimum is the subject of the later authors’ question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different permutations may give different graph orders or different graphs. At size one the singleton graph has order one.",
+      "clause": "uniform-upper-bound",
+      "conclusion": "Every permutation has a realizing finite simple graph of order at most the common candidate value.",
+      "definitions": "Graph order is the vertex count. A simple graph on the finite index type has exactly the order of that type.",
+      "dependencies": "The clause uses the realization definition with the chosen order and the universal upper bound in Problem One dot Four.",
+      "hypotheses": "The realization predicate demands independence number equal to the size and the strict comparisons in that graph.",
+      "nonvacuity": "Strict realization and the finiteness of the permutation domain give a finite uniform bound. The problem asks for its exact optimum.",
+      "quantifiers": "After the bound is fixed at a given size, each permutation has an existential graph order and a realizing graph.",
+      "scope_and_credit": "The authors’ Theorem One dot Five gives an upper estimate for the broader weak order problem, including singleton blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one both conditions select one vertex. The value of the candidate function at zero has no role.",
+      "clause": "sharpness-and-exact-value",
+      "conclusion": "The two conjuncts imply attainment at the candidate and rule out every smaller uniform bound. The manuscript asks for the value as a function of size.",
+      "definitions": "The optimum is the least common vertex bound over all strict realizations, with exactness certified by the two inequalities.",
+      "dependencies": "The finite collection of permutations permits a maximum of their least realizing orders. The Lean conditions certify a proposed exact value through sharpness and coverage.",
+      "hypotheses": "The first conjunct applies to the permutation in the second conjunct and supplies an actual realizing graph of order at most the candidate.",
+      "nonvacuity": "The permutation in the lower bound has a realization by the upper bound, so its universal lower bound applies to an actual graph.",
+      "quantifiers": "For each positive size there is a permutation whose every realizing order is at least the candidate. The permutation can vary with the size.",
+      "scope_and_credit": "Problem Four dot Three restates Problem One dot Four for singleton blocks. The paper records estimates and leaves the exact value open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b536edd2fbc405207a3706de84dff4cb1ec3635ce08061c509c1e1808af2dfb4",
+  "repository": "lean4human/L4H-20261212-024642-8937-MinimumOrderForStrictIndependentSetPermutations",
+  "reviewer_operation": "site-review-ZkW88_ibmtjx2FR0xIPF0BNpeOkL_taw6ZnGBekMhbo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem One dot Four is the exact uniform bound question, with the same strict orders expressed as singleton blocks in Problem Four dot Three. The frozen manuscript preserves the request for an exact function. The Lean encoding fixes the two mathematical certification obligations for a candidate function. Universal coverage and the sharp permutation imply both attainment and minimality at each positive size. A solution of the source problem must also identify the exact function, as the manuscript explicitly requests. The published strict realizability result and the paper’s estimates do not supply that function.",
+  "source_digest": "f79c306ac196ad52935192fdd1a20108f40dfdb49d914c1ec303e40914b96bd0",
+  "target_id": "proposition"
+}

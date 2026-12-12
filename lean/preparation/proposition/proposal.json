@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $m$, determine the smallest integer $M(m)$ such that for every permutation $\\pi$ of $[m]$",
+      "id": "positive-sizes-and-permutations",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m →\n      (∀ π : Equiv.Perm (Fin m),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An independent set of $G$ is a set of vertices with no edge between any two of its vertices.",
+      "id": "independent-set",
+      "lean_fragment": "let independent (n : ℕ) (G : SimpleGraph (Fin n)) (s : Finset (Fin n)) : Prop :=\n    ∀ u ∈ s, ∀ v ∈ s, u ≠ v → ¬ G.Adj u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The independence number $\\alpha(G)$ is the largest size of an independent set.",
+      "id": "independence-number",
+      "lean_fragment": "(∃ s : Finset (Fin n), independent n G s ∧ s.card = m) ∧\n      (∀ s : Finset (Fin n), independent n G s → s.card ≤ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le k\\le m$, let $i_k(G)$ count the independent sets of size $k$.",
+      "id": "independent-set-counts",
+      "lean_fragment": "let independentSetCount (n : ℕ) (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ :=\n    Nat.card {s : Finset (Fin n) // s.card = k ∧ independent n G s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\ni_{\\pi(1)}(G)<i_{\\pi(2)}(G)<\\cdots<i_{\\pi(m)}(G).\n$$",
+      "id": "strict-order",
+      "lean_fragment": "StrictMono (fun i : Fin m => independentSetCount n G ((π i).val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a finite simple graph $G$ on at most $M(m)$ vertices with $\\alpha(G)=m$",
+      "id": "uniform-upper-bound",
+      "lean_fragment": "(∀ π : Equiv.Perm (Fin m), ∃ n : ℕ, n ≤ minimumOrder m ∧ realizes m n π) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give the exact value of $M(m)$ as a function of $m$. Prove that the bound works for every permutation and that a permutation of $[m]$ requires at least $M(m)$ vertices.",
+      "id": "sharpness-and-exact-value",
+      "lean_fragment": "∃ minimumOrder : ℕ → ℕ,\n    ∀ m : ℕ, 1 ≤ m →\n      (∀ π : Equiv.Perm (Fin m), ∃ n : ℕ, n ≤ minimumOrder m ∧ realizes m n π) ∧\n      (∃ π : Equiv.Perm (Fin m), ∀ n : ℕ, realizes m n π → minimumOrder m ≤ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b65b75a68ea0de284bfce0b09fffa4a79deb6543",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses optimality by requiring a common upper bound attained at a most demanding permutation. The statement asks the solver to give the exact value as a function of the independence number and prove both bounds.",
+      "credit": "Taylor Ball, David Galvin, Catherine Hyry and Kyle Weingartner posed the exact bound question and gave estimates. Yousef Alavi, Paresh Malde, Allen Schwenk and Paul Erdős proved that every permutation has a strict realization.",
+      "motivation": "The exact vertex bound measures the worst case cost of forcing a strict ordering on the counts of independent sets of different positive sizes.",
+      "statement": "For each positive integer $m$, determine the smallest integer $M(m)$ such that for every permutation $\\pi$ of $[m]$ there is a finite simple graph $G$ on at most $M(m)$ vertices with $\\alpha(G)=m$ and\n$$\ni_{\\pi(1)}(G)<i_{\\pi(2)}(G)<\\cdots<i_{\\pi(m)}(G).\n$$\n\nGive the exact value of $M(m)$ as a function of $m$. Prove that the bound works for every permutation and that a permutation of $[m]$ requires at least $M(m)$ vertices.",
+      "title": "Minimum vertex count for strict realization of all independent set permutations"
+    },
+    "zh": {
+      "contribution": "形式化以覆盖全部排列的上界和一个达到该界的排列刻画最优性。题面要求解答给出随独立数变化的精确值，并证明可行性与最优性。",
+      "credit": "Taylor Ball、David Galvin、Catherine Hyry 和 Kyle Weingartner 提出精确界问题并给出估计。Yousef Alavi、Paresh Malde、Allen Schwenk 和 Paul Erdős 证明了每个排列都能严格实现。",
+      "motivation": "精确顶点界衡量在最不利的排列下，为不同大小的非空独立集计数实现指定严格顺序所需的顶点数。",
+      "statement": "对每个正整数 $m$，求最小的整数 $M(m)$，使得对 $[m]$ 的每个排列 $\\pi$，都存在一个至多有 $M(m)$ 个顶点的有限简单图 $G$，满足 $\\alpha(G)=m$，且\n$$\ni_{\\pi(1)}(G)<i_{\\pi(2)}(G)<\\cdots<i_{\\pi(m)}(G).\n$$\n\n用 $m$ 表示 $M(m)$ 的精确值。证明该上界适用于每个排列，并证明 $[m]$ 存在一个排列，其任何实现都至少需要 $M(m)$ 个顶点。",
+      "title": "严格实现所有独立集排列的最小顶点数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024642-8937-MinimumOrderForStrictIndependentSetPermutations",
+  "review_scope": {
+    "boundary_cases": "Size zero is outside the problem. At size one the strict chain is a single entry and the one vertex graph realizes it with minimum order one.",
+    "correspondence": {
+      "conclusion": "The manuscript asks for the exact least bound as a function of the independence number. Lean specifies a candidate by universal coverage and a sharp lower witness.",
+      "correspondence": "Relabel a graph of the chosen order by the finite vertex type, and add one to the finite permutation values to recover the paper’s indices. The sharp permutation must achieve the candidate by coverage, and excludes every smaller uniform bound.",
+      "definitions": "The order is vertex count, the independence number is the maximum independent subset size, and the sequence counts independent subsets of each positive size.",
+      "hypotheses": "The independence number is a positive integer. All permutations of the indices are allowed. Each graph is finite and simple and can depend on the permutation.",
+      "reviewer": "site-review-ZkW88_ibmtjx2FR0xIPF0BNpeOkL_taw6ZnGBekMhbo",
+      "scope": "The audit covers the strict uniform problem at every positive size. The solution must identify the candidate function explicitly because Lean existentially quantifies it. The neighboring weak sorting and weak order questions have different domains or comparisons.",
+      "source_statement": "Problem One dot Four on page three asks for the least uniform order allowing every strict independent set permutation. Problem Four dot Three on page sixteen restates it for singleton blocks."
+    },
+    "dependencies": "The definitions and strict comparison come from page two. The paper gives partial bounds on pages four and sixteen. The Lean target imports Mathlib and does not invoke an external solution.",
+    "domains": "Natural numbers describe graph orders and bounds because these count vertices. Finite simple graphs, finite vertex subsets and bijections on the index set give the source domains.",
+    "nonvacuity": "Strict realizations are established by the theorem cited on page two. Within the proposition the coverage conjunct supplies a realization for the very permutation used in the lower bound.",
+    "preparer": "site-publication-b65b75a68ea0de284bfce0b09fffa4a79deb6543",
+    "reviewer": "site-review-ZkW88_ibmtjx2FR0xIPF0BNpeOkL_taw6ZnGBekMhbo",
+    "source_sha256": "f79c306ac196ad52935192fdd1a20108f40dfdb49d914c1ec303e40914b96bd0",
+    "target_digest": "72243528c138184fda2759755a743fde57b53bfbc99dda5b724c072fe4afd553"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Taylor Ball",
+      "David Galvin",
+      "Catherine Hyry",
+      "Kyle Weingartner"
+    ],
+    "locator": "Problem One dot Four on page three and its equivalent restatement in Problem Four dot Three on page sixteen of the second arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Alavi, Malde, Schwenk and Erdős proved strict realizability of every permutation. Ball, Galvin, Hyry and Weingartner asked for the exact uniform vertex bound and gave upper and lower bounds.",
+    "revision": "b65b75a68ea0de284bfce0b09fffa4a79deb6543",
+    "sha256": "f79c306ac196ad52935192fdd1a20108f40dfdb49d914c1ec303e40914b96bd0"
+  },
+  "source_digest": "f79c306ac196ad52935192fdd1a20108f40dfdb49d914c1ec303e40914b96bd0",
+  "sources": {
+    "README.md": {
+      "sha256": "f79c306ac196ad52935192fdd1a20108f40dfdb49d914c1ec303e40914b96bd0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let independent (n : ℕ) (G : SimpleGraph (Fin n)) (s : Finset (Fin n)) : Prop :=\n    ∀ u ∈ s, ∀ v ∈ s, u ≠ v → ¬ G.Adj u v\n  let independentSetCount (n : ℕ) (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ :=\n    Nat.card {s : Finset (Fin n) // s.card = k ∧ independent n G s}\n  let realizes (m n : ℕ) (π : Equiv.Perm (Fin m)) : Prop :=\n    ∃ G : SimpleGraph (Fin n),\n      (∃ s : Finset (Fin n), independent n G s ∧ s.card = m) ∧\n      (∀ s : Finset (Fin n), independent n G s → s.card ≤ m) ∧\n      StrictMono (fun i : Fin m => independentSetCount n G ((π i).val + 1))\n  ∃ minimumOrder : ℕ → ℕ,\n    ∀ m : ℕ, 1 ≤ m →\n      (∀ π : Equiv.Perm (Fin m), ∃ n : ℕ, n ≤ minimumOrder m ∧ realizes m n π) ∧\n      (∃ π : Equiv.Perm (Fin m), ∀ n : ℕ, realizes m n π → minimumOrder m ≤ n)\n",
+    "state": "preparing",
+    "target_digest": "72243528c138184fda2759755a743fde57b53bfbc99dda5b724c072fe4afd553"
+  },
+  "target_id": "proposition"
+}
